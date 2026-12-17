@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#95022c">
+  <title>Um carinho para Victoria</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=EB+Garamond:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:#f6f0e5;color:#403a33;font-family:"EB Garamond",Georgia,serif}
+    .card{width:min(100%,620px);padding:70px 38px;text-align:center;background:#fffdf8;border:1px solid rgba(198,165,107,.55);outline:1px solid rgba(198,165,107,.25);outline-offset:8px}
+    .kicker{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#898c79}
+    h1{font-family:Allura,cursive;font-size:58px;font-weight:400;color:#95022c;margin:18px 0 8px}
+    p{font-size:20px;line-height:1.7;color:#655d53;max-width:470px;margin:0 auto 28px}
+    .pix{font-size:23px;letter-spacing:.08em;color:#95022c;margin:0 auto 24px}
+    button{padding:13px 27px;border:1px solid #95022c;background:#95022c;color:#fffaf3;cursor:pointer;font-family:inherit;font-size:17px;letter-spacing:.05em}
+    button:hover{background:#720020}
+    .status{height:24px;margin-top:15px;color:#898c79;font-size:16px}
+    a{display:inline-block;margin-top:30px;color:#95022c;text-decoration:none;border-bottom:1px solid rgba(149,2,44,.4);padding-bottom:4px}
+    @media(max-width:480px){.card{padding:55px 24px}h1{font-size:50px}p{font-size:18px}}
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="kicker">Com carinho</div>
+    <h1>Um presente especial</h1>
+    <p>Sua presença é o presente mais especial que posso receber! Mas, caso queira me presentear, fique à vontade para escolher o que desejar, da maneira que achar melhor. Se estiver em dúvida, deixo meu PIX como sugestão:</p>
+    <div class="pix" id="pixKey">51992374830</div>
+    <button id="copyPix" type="button">Copiar chave PIX</button>
+    <div class="status" id="status" role="status"></div>
+    <a href="index.html">Voltar ao convite</a>
+  </main>
+  <script>
+    document.getElementById('copyPix').addEventListener('click', async () => {
+      const key = document.getElementById('pixKey').textContent.trim();
+      try {
+        await navigator.clipboard.writeText(key);
+        document.getElementById('status').textContent = 'Chave PIX copiada com sucesso!';
+      } catch (e) {
+        const field = document.createElement('textarea');
+        field.value = key; document.body.appendChild(field); field.select();
+        document.execCommand('copy'); field.remove();
+        document.getElementById('status').textContent = 'Chave PIX copiada!';
+      }
+    });
+  </script>
+</body>
+</html>
